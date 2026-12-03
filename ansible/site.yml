@@ -1,0 +1,15 @@
+- name: Base OS setup
+  hosts: k3s
+  become: true
+  roles: [common]
+
+- name: Control plane
+  hosts: k3s_server
+  become: true
+  roles: [k3s_server]
+
+- name: Workers
+  hosts: k3s_agents
+  become: true
+  serial: 1
+  roles: [k3s_agent]
